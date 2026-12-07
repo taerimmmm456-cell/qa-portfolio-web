@@ -38,7 +38,7 @@ import Footer from '../../components/Footer.astro';
       <article class="case-content">
         <section id="context" class="case-section lead-section">
           <p class="section-number">01 · Context</p>
-          <h2>공유 Skill Module을 확인해 기존 스킬까지 검증했습니다.</h2>
+          <h2>공용 모듈을 쓰는 기존 스킬도 다시 확인했습니다.</h2>
           <p>신규 스킬과 기존 스킬이 같은 모듈을 사용하고 있어, 신규 기능의 결함이 기존 플레이에도 영향을 줄 수 있었습니다. 공유 모듈을 기준으로 기존 스킬까지 회귀 검증 범위를 넓혔습니다.</p>
         </section>
 
@@ -48,16 +48,16 @@ import Footer from '../../components/Footer.astro';
           <ol class="validation-flow compact-flow">
             <li><b>01</b><div><strong>발견</strong><p>신규 스킬과 기존 스킬이 동일한 모듈을 사용하고 있었습니다.</p></div></li>
             <li><b>02</b><div><strong>Risk</strong><p>신규 스킬에서 발생한 문제가 기존 스킬에도 영향을 줄 수 있었습니다.</p></div></li>
-            <li><b>03</b><div><strong>Change</strong><p>연동 Case를 보강하고 기존 스킬까지 검증 범위를 확장했습니다.</p></div></li>
+            <li><b>03</b><div><strong>Change</strong><p>연동 테스트를 추가하고 기존 스킬까지 범위를 넓혔습니다.</p></div></li>
             <li><b>04</b><div><strong>Re-validation</strong><p>기존 스킬에서도 같은 이슈를 재현해 개발팀에 공유하고, 수정 후 영향 범위를 다시 검증했습니다.</p></div></li>
           </ol>
-          <p class="case-takeaway">결과 · 신규 기능의 결함을 공유 모듈 영향 범위로 연결해 라이브 이전에 확인</p>
+          <p class="case-takeaway">출시 전에 신규 스킬과 기존 스킬에서 같은 문제를 확인했습니다.</p>
         </section>
 
         <section id="squad" class="case-section">
           <p class="section-number">03 · Squad TC</p>
-          <h2>스쿼드 편성은 저장 전후 상태와 예외 경로를 <span class="headline-phrase">함께 검증했습니다.</span></h2>
-          <p>스쿼드 편성의 미저장 변경, 빈 편성 저장, 전투 대기 연동을 분리해 사전조건·조작·기대 결과를 정하고 개별 판정을 수행했습니다.</p>
+          <h2>스쿼드 편성은 저장 전후와 예외 상황을 나눠 확인했습니다.</h2>
+          <p>편성을 저장하지 않고 탭을 바꾸는 경우, 빈 편성을 저장하는 경우, 저장한 편성이 전투 대기 화면에 반영되는 경우를 나눠 테스트했습니다.</p>
           <div class="evidence-preview-grid">
             <article class="evidence-preview-card">
               <span>TC · UNSAVED CHANGE</span>

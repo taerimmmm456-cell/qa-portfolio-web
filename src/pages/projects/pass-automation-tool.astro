@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 ---
 
-<BaseLayout title="PASS Automation Tool · QA Case Study" description="반복 검증 흐름을 하나의 QA Tool로 통합한 PASS Automation Tool Case Study">
+<BaseLayout title="PASS TEST Portal · QA Case Study" description="기존 인증 자동화 도구를 웹 포털로 전환하고 실행과 결과 확인을 묶은 사례">
   <Header />
   <main id="main" class="detail-page">
     <header class="detail-hero">
@@ -12,11 +12,11 @@ import Footer from '../../components/Footer.astro';
         <div>
           <a class="back-link" href="/#projects">← Projects</a>
           <p class="eyebrow">PROJECT 01 · COMPLETED</p>
-          <h1>PASS Automation Tool</h1>
-          <p>메뉴 선택부터 실행·결과 확인까지 하나의 QA Tool로 연결했습니다.</p>
+          <h1>PASS TEST Portal</h1>
+          <p>매번 테스트 페이지를 찾아 실행하던 인증 검증을 포털 한 곳에서 실행하고 결과까지 확인할 수 있도록 정리했습니다.</p>
           <div class="hero-judgment-preview">
             <strong>대표 QA 판단</strong>
-            <p>이전 transaction ID가 남으면 새 요청이 실패해도 이전 결과로 성공 판정될 수 있었습니다. 신규 실행 시 state를 초기화하고, 1단계 검증이 정상 완료된 경우에만 다음 검증을 허용했습니다.</p>
+            <p>새 요청이 실패했을 때 이전 실행 결과가 성공으로 보이지 않도록 실행별 결과를 구분했습니다.</p>
             <div class="detail-jumps">
               <a href="#validation">판단 과정 보기 →</a>
               <a href="/work-samples/#source-pass-automation">원본 자료 보기 →</a>
@@ -26,7 +26,7 @@ import Footer from '../../components/Footer.astro';
         <dl class="detail-meta">
           <div><dt>Focus</dt><dd>QA Workflow</dd></div>
           <div><dt>My Role</dt><dd>Problem · Flow · Validation</dd></div>
-          <div><dt>Technology</dt><dd>Selenium · Python</dd></div>
+          <div><dt>Technology</dt><dd>Web Portal · Local Agent · Selenium</dd></div>
         </dl>
       </div>
     </header>
@@ -35,33 +35,63 @@ import Footer from '../../components/Footer.astro';
       <nav class="case-index" aria-label="Case Study 목차">
         <span>CASE STUDY</span>
         <ol>
-          <li><a href="#problem">Problem</a></li>
-          <li><a href="#context">Context</a></li>
-          <li><a href="#role">My Role</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#implementation">Implementation</a></li>
-          <li><a href="#validation">QA / Validation</a></li>
-          <li><a href="#result">Result</a></li>
+          <li><a href="#portal">현재 포털</a></li>
+          <li><a href="#validation">QA 판정</a></li>
+          <li><a href="#problem">전환 이력</a></li>
+          <li><a href="#role">담당 범위</a></li>
+          <li><a href="#result">기존 도구 측정</a></li>
           <li><a href="#retrospective">Retrospective</a></li>
           <li><a href="#project-evidence">Evidence</a></li>
         </ol>
       </nav>
 
       <article class="case-content">
+        <section id="portal" class="case-section lead-section">
+          <p class="section-number">01 · 현재 포털</p>
+          <h2>인증 검증을 포털에서 실행하고 결과까지 확인했습니다.</h2>
+          <p>기존 도구에서는 실행이 빨라졌지만, 필요한 검증을 한곳에서 시작하고 결과를 확인할 수는 없었습니다. 웹에서 요청하면 PC에 설치된 실행 프로그램이 테스트를 수행하고, 결과를 포털에 돌려주도록 연결했습니다.</p>
+          <div class="approach-flow" aria-label="포털 검증 흐름"><span>웹에서 실행 요청</span><i aria-hidden="true">→</i><span>PC에서 검증 실행</span><i aria-hidden="true">→</i><span>포털에서 결과 확인</span></div>
+          <p class="case-takeaway">결합인증·단독인증과 QR 검증을 지원하고, QA Monitor를 연동했습니다.</p>
+          <figure class="portal-preview">
+            <img src="/work-samples/pass-portal-qr-preview.png" width="909" height="887" alt="왼쪽의 검증 메뉴와 본문의 테스트 설정, QR 생성 버튼, 실행 결과를 보여주는 포털 화면. 실제 QR은 제거했습니다." loading="lazy" decoding="async" />
+            <figcaption>QR 생성과 실행 결과를 확인하는 화면입니다. 실제 QR과 내부 식별 정보는 가렸습니다.</figcaption>
+          </figure>
+          <div class="portal-monitor" id="monitor">
+            <h3>업무 모니터에서도 검증 건수를 확인했습니다.</h3>
+            <p>엑셀에서 판정한 내 작업을 PASS·FAIL로 나눠 집계하고, 포털에서 업무 모니터를 열 수 있게 했습니다.</p>
+            <figure class="portal-preview">
+              <img src="/work-samples/pass-portal-monitor-preview.png" width="1217" height="441" alt="업무 모니터에 표시되는 기간 필터와 PASS, FAIL, 합계 카드. 실제 집계 건수는 가렸습니다." loading="lazy" decoding="async" />
+              <figcaption>기간을 선택해 PASS·FAIL과 합계를 확인할 수 있습니다. PC 이름과 실제 업무 건수는 가렸습니다.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="validation" class="case-section validation-section">
+          <p class="section-number">02 · QA 검증</p>
+          <h2>이전 ID로 새 테스트를 잘못 성공 판정하지 않도록 했습니다.</h2>
+          <p>포털에서는 새 요청과 이전 실행의 결과를 따로 처리했습니다. 전환 전 도구에서도 같은 위험을 확인했습니다.</p>
+          <ol class="validation-flow">
+            <li><b>01</b><div><strong>발견</strong><p>이전 테스트의 transaction ID가 새 테스트에도 메모리에 남을 수 있었습니다.</p></div></li>
+            <li><b>02</b><div><strong>Risk</strong><p>새 요청이 발송되지 않아도 이전 ID로 2단계 검증이 진행되면 성공으로 잘못 판정될 수 있었습니다.</p></div></li>
+            <li><b>03</b><div><strong>Change</strong><p>신규 transaction 진입 시 관련 state와 ID를 강제로 초기화했습니다.</p></div></li>
+            <li><b>04</b><div><strong>Re-validation</strong><p>1단계 통신과 JSON 파싱이 정상 완료된 경우에만 2단계 검증이 활성화되는 진입 조건을 재검증했습니다.</p></div></li>
+          </ol>
+        </section>
+
         <section id="problem" class="case-section lead-section">
-          <p class="section-number">01 · Problem</p>
-          <h2>반복적인 Test Page 접근과 입력 과정에 공수가 누적되었습니다.</h2>
+          <p class="section-number">03 · 전환 이력</p>
+          <h2>수동으로 실행하던 검증을 자동화한 뒤 웹 포털로 옮겼습니다.</h2>
           <p>메뉴별 파라미터 수기 입력, QA·상용 환경 전환, 결과 값 확인과 복합 인증 흐름이 분리되어 있어 검증보다 준비와 이동에 반복 비용이 발생했습니다.</p>
         </section>
 
         <section id="context" class="case-section">
-          <p class="section-number">02 · Context</p>
-          <h2>검증 단계보다 검증을 시작하기 전의 흐름이 병목이었습니다.</h2>
+          <p class="section-number">전환 전 · Context</p>
+          <h2>검증을 시작하기까지 반복하는 작업이 많았습니다.</h2>
           <p>메뉴 이동, 입력·환경 전환, 결과 조회에서 반복 비용을 구분하고, 하나의 QA Tool로 통합할 범위를 정했습니다.</p>
         </section>
 
         <section id="role" class="case-section">
-          <p class="section-number">03 · My Role</p>
+          <p class="section-number">04 · 담당 범위</p>
           <h2>반복 작업의 범위와 실패 조건을 직접 정했습니다.</h2>
           <div class="role-boundary">
             <div>
@@ -81,7 +111,7 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <section id="approach" class="case-section">
-          <p class="section-number">04 · Approach</p>
+          <p class="section-number">전환 전 · Approach</p>
           <h2>메뉴 이동부터 결과 확인까지 한 흐름으로 묶었습니다.</h2>
           <div class="approach-flow" aria-label="접근 방식">
             <span>메뉴 선택</span><i>→</i><span>입력·환경 선택</span><i>→</i><span>실행</span><i>→</i><span>결과 확인</span>
@@ -89,27 +119,16 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <section id="implementation" class="case-section implementation-section">
-          <p class="section-number">05 · Implementation</p>
+          <p class="section-number">전환 전 · Implementation</p>
           <h2>Test Page 접근·입력·결과 확인을 자동화했습니다.</h2>
           <p>Selenium과 Python으로 Test Page 접근, 입력, 환경 전환과 결과 확인을 연결했습니다. 구현 자체보다 실패 시 잘못된 결과를 내지 않는 검증 기준을 우선했습니다.</p>
           <ul class="tech-list" aria-label="Technology"><li>Selenium</li><li>Python</li></ul>
         </section>
 
-        <section id="validation" class="case-section validation-section">
-          <p class="section-number">06 · QA / Validation</p>
-          <h2>이전 ID로 새 테스트를 잘못 성공 판정하지 않도록 했습니다.</h2>
-          <p>자동 실행보다 False Positive 방지가 우선이라는 판단에서 transaction lifecycle을 점검했습니다.</p>
-          <ol class="validation-flow">
-            <li><b>01</b><div><strong>발견</strong><p>이전 테스트의 transaction ID가 새 테스트에도 메모리에 남을 수 있었습니다.</p></div></li>
-            <li><b>02</b><div><strong>Risk</strong><p>새 요청이 발송되지 않아도 이전 ID로 2단계 검증이 진행되면 성공으로 잘못 판정될 수 있었습니다.</p></div></li>
-            <li><b>03</b><div><strong>Change</strong><p>신규 transaction 진입 시 관련 state와 ID를 강제로 초기화했습니다.</p></div></li>
-            <li><b>04</b><div><strong>Re-validation</strong><p>1단계 통신과 JSON 파싱이 정상 완료된 경우에만 2단계 검증이 활성화되는 진입 조건을 재검증했습니다.</p></div></li>
-          </ol>
-        </section>
-
         <section id="result" class="case-section">
-          <p class="section-number">07 · Result</p>
-          <h2>반복 실행 시간을 줄이고, 잘못된 성공 판정을 막았습니다.</h2>
+          <p class="section-number">05 · 기존 도구 측정 결과</p>
+          <h2>포털 전환 전 Selenium 도구로 반복 실행 시간을 줄였습니다.</h2>
+          <p class="case-takeaway">아래 수치는 기존 Selenium 도구의 측정값이며, 현재 포털의 절감률이 아닙니다.</p>
           <div class="metric-comparison" aria-label="건당 반복 검증 흐름 비교">
             <div><span>MANUAL · BEFORE</span><strong>약 1분 30초</strong><p>폼 수기 입력 · 환경 전환</p></div>
             <span class="metric-arrow" aria-hidden="true">→</span>
@@ -117,7 +136,7 @@ import Footer from '../../components/Footer.astro';
           </div>
           <ul class="result-list">
             <li><strong>반복 흐름 통합</strong><span>Test Page 이동, 파라미터 입력, 환경 전환과 결과 조회를 단일 QA Tool 흐름으로 연결했습니다.</span></li>
-            <li><strong>Real-use Hardening</strong><span>QA·상용 환경에서 확인된 지연, Native Alert와 상태 잔류 조건을 보완했습니다.</span></li>
+            <li><strong>실사용 중 보완한 부분</strong><span>응답이 늦거나 시스템 팝업이 뜨고 이전 상태가 남는 경우를 보완했습니다.</span></li>
             <li><strong>잘못된 성공 판정 방지</strong><span>새 실행 시 state·ID를 초기화하고, 1단계 성공 후에만 다음 검증을 허용했습니다.</span></li>
           </ul>
           <figure class="automation-kpi" aria-labelledby="automation-kpi-title">
@@ -144,15 +163,16 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <section id="retrospective" class="case-section">
-          <p class="section-number">08 · Retrospective</p>
-          <h2>정상 실행만으로는 실무에서 안정적으로 쓸 수 없었습니다.</h2>
+          <p class="section-number">06 · 회고</p>
+          <h2>실사용 중 발견한 지연과 상태 잔류를 보완했습니다.</h2>
           <p>처음에는 반복 입력과 실행 공수를 줄이는 데 집중했습니다. 실제 QA·상용 환경에서는 네트워크 지연, Native Alert, DOM 이벤트 차이, 상태 잔류와 보안 제약이 사용성을 좌우했습니다.</p>
-          <p>이후에는 실패 상황에서 잘못된 성공 결과를 내지 않고 원인을 확인할 수 있도록 하드닝했습니다. 자동 실행 자체보다 반복 검증을 안정적으로 재현하는 흐름이 중요했습니다.</p>
+          <p>실패했을 때는 성공으로 표시하지 않고, 실패 이유를 확인할 수 있도록 처리했습니다.</p>
         </section>
 
         <section id="project-evidence" class="case-section">
-          <p class="section-number">09 · Evidence</p>
-          <h2>반복 흐름과 실패 조건을 대표 사례로 확인합니다.</h2>
+          <p class="section-number">07 · 원본 자료</p>
+          <h2>현재 포털과 전환 전 도구의 자료를 구분했습니다.</h2>
+          <p>현재 포털의 실행 흐름과 결과를 확인하는 기준은 <a class="text-link" href="/work-samples/#source-pass-portal">포털 공개 요약</a>에 따로 정리했습니다.</p>
           <div class="evidence-preview-grid">
             <article class="evidence-preview-card">
               <span>EVIDENCE 01 · TOOL WORKFLOW</span>
@@ -173,7 +193,7 @@ import Footer from '../../components/Footer.astro';
             </article>
           </div>
           <div class="original-evidence-note">
-            <h3>자료 출처</h3>
+            <h3>전환 전 도구 사용 가이드</h3>
             <p>「PASS Automation Tool 사용 가이드」의 메뉴·입력·환경 선택·결과 확인 흐름을 바탕으로, QA에서 확인한 위험과 재검증 기준을 사례로 정리했습니다.</p>
             <p class="case-links"><a class="text-link" href="/work-samples/pass-automation-tool-guide.pdf" target="_blank" rel="noopener noreferrer">PDF 보기 →</a><a class="text-link" href="/work-samples/#source-pass-automation">원본 자료 보기 →</a></p>
           </div>
@@ -190,6 +210,11 @@ import Footer from '../../components/Footer.astro';
 </BaseLayout>
 
 <style>
+  .portal-monitor { margin-top: 2rem; }
+  .portal-preview { max-width: 909px; margin: 1.4rem 0 0; }
+  .portal-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .portal-preview figcaption { margin-top: .6rem; color: var(--muted); font-size: .85rem; }
+
   .automation-kpi { margin: 2rem 0 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); background: var(--surface); }
   .automation-kpi h3 { margin: 0 0 1.25rem; font-size: 1.12rem; line-height: 1.5; }
   .kpi-scale { display: flex; justify-content: space-between; margin-bottom: .65rem; color: var(--muted); font-size: .75rem; }

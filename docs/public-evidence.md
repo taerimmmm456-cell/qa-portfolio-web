@@ -8,7 +8,12 @@
 - 소프트웨어 QA 협업 프로세스(PDF): [Production](https://qa-portfolio-web.vercel.app/work-samples/software-qa-collaboration-process.pdf) · [GitHub](https://github.com/taerimmmm456-cell/qa-portfolio-web/blob/main/public/work-samples/software-qa-collaboration-process.pdf). 기획·개발·QA 역할과 결함 처리, 재검증 협업 흐름.
 - 스쿼드 TC 공개용 사본(XLSX): [Production](https://qa-portfolio-web.vercel.app/work-samples/squad-test-cases-public.xlsx) · [GitHub](https://github.com/taerimmmm456-cell/qa-portfolio-web/blob/main/public/work-samples/squad-test-cases-public.xlsx). `스쿼드 TC` 시트 30행의 미저장 변경, 83행의 빈 편성, 90행의 저장 편성·전투 대기 연동을 사이트에 소개했습니다. 원본의 결과 요약 수식 오류를 복구하고 빌드 식별값을 제외한 사본입니다. 원본 파일은 수정하지 않았습니다.
 
-## PASS Automation Tool
+## PASS TEST Portal · 현재 기능
+
+- [실행 흐름과 확인 기준](https://qa-portfolio-web.vercel.app/work-samples/#source-pass-portal): 결합인증·단독인증·QR 검증, 실행과 결과 확인, QA Monitor 연동을 공개 범위에서 정리했습니다. 내부 화면이나 테스트 기록은 싣지 않았습니다.
+- [기존 도구 측정 결과](https://qa-portfolio-web.vercel.app/projects/pass-automation-tool/#result): 80.2%는 포털 전환 전 Selenium 도구 7개 메뉴의 최초·반복 실행 통합 절감률입니다. 메뉴·조건별 10회 평균이며 실제 단말 조작은 제외했습니다. 현재 포털의 절감률로 사용하지 않습니다.
+
+## PASS Automation Tool · 전환 전
 
 근거 자료: [「PASS Automation Tool 사용 가이드」 PDF](https://qa-portfolio-web.vercel.app/work-samples/pass-automation-tool-guide.pdf) ([GitHub](https://github.com/taerimmmm456-cell/qa-portfolio-web/blob/main/public/work-samples/pass-automation-tool-guide.pdf)) 1~2쪽의 반복 입력·환경 선택·실행 흐름. 공개 가이드는 FAQ까지의 5쪽이며, 뒤에 포함됐던 하위 기술 보고서는 제거했습니다. 아래 False Positive 판단과 시간 비교는 기존 Case Study에 정리된 기록으로, 현재 공개 가이드에 해당 상세 기록이 포함된 것은 아닙니다.
 
@@ -28,8 +33,6 @@
 3. 새 작업 전 이전 대화의 맥락을 초기화해 작업 간 지침 간섭을 줄입니다.
 4. QA는 생성된 TC의 기대 결과와 예외 조건을 실제 요구사항에 대조해 검토합니다.
 
-공개 PDF의 범위는 TC 초안·맥락 관리·문서 입력과 안정성 설계입니다. API quota에는 대체 키 전환·쿨다운을 적용하고, 맥락은 Atomic File Write로 저장합니다. 상세 내용: [PASS AI Bot Case Study](https://qa-portfolio-web.vercel.app/projects/pass-ai-bot/#flow).
+공개 PDF는 당시 TC 초안·엑셀 출력·작업 맥락 관리 흐름을 보여주는 자료입니다. [PASS AI Bot 상세](https://qa-portfolio-web.vercel.app/projects/pass-ai-bot/#flow)에서 이 기능을 확인할 수 있습니다.
 
-최신 범위의 출처는 제공된 `PASS_AI_Bot_사용_가이드.md` 5장(QA Helper와 실무 질문 활용 가이드)입니다. Manual Tester / Technical QA / Quality Pipeline / Quality Problem Solver는 공식 QA 성숙도 모델이나 역량 등급이 아닌, QA 질문과 확인 범위를 넓히기 위한 탐색 관점입니다. 공통 이론과 작성자의 실무 관점을 구분하며, Local 답변이 부족할 때 사용자가 AI 추가 분석을 선택합니다. Engineering Helper는 딥링크, Native → Flutter 전환, FE / BE / Common의 조사 시작 방향을 제안합니다. QA는 실제 요구사항·재현 결과·로그·API 응답을 대조해 원인 조사와 담당 영역 판단을 이어갑니다.
-
-현재 공개 PDF에는 이 최신 QA Helper 범위가 포함되지 않습니다. PDF의 가이드 본문은 유지하고 하단 하위 페이지 링크만 제거했으며, 위 PDF를 최신 기능의 근거로 제시하지 않습니다. 최신 MD는 내용 대조에만 사용했고 별도 원본 파일로 게시하지 않았습니다. 최신 MD에서도 하단 하위 페이지 안내를 제거했습니다.
+현재 [QA Helper 탐색 흐름](https://qa-portfolio-web.vercel.app/work-samples/#source-qa-helper)은 별도로 정리했습니다. 검색어를 몰라도 단계별 메뉴로 시작할 수 있고, 주제를 아는 경우에는 백과사전 또는 직접 질문으로 찾을 수 있습니다. 로컬 내용만으로 부족할 때 사용자가 AI 추가 답변을 선택합니다. 이 요약은 기능을 설명하는 자료이며, 사용 성과를 측정한 보고서는 아닙니다. 사내용 최신 가이드 원본은 게시하지 않았습니다.
