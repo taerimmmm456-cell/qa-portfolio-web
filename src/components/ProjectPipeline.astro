@@ -1,39 +1,34 @@
 ---
 import { projects } from '../content/portfolio';
 import ProjectCard from './ProjectCard.astro';
-
-const connectors = [
-  { label: '다음 과제', lines: ['TC 초안과', 'QA 지식 탐색'] },
-  { label: '현재 검토', lines: ['민감정보를 다루는 내부 환경'] },
-];
+const [portal, helper] = projects;
 ---
-
 <section class="section pipeline" id="projects" aria-labelledby="projects-title">
   <div class="shell">
     <div class="section-heading pipeline-heading">
-      <div>
-        <p class="eyebrow">QA PROJECTS</p>
-        <h2 id="projects-title">QA 업무에서 만든 <span class="headline-phrase">도구와 검증</span></h2>
-      </div>
-      <p>반복 검증은 자동화하고, TC 초안 작성과 QA 지식 탐색은 Assistant로 보조했습니다.</p>
+      <div><p class="eyebrow">QA PROJECTS</p><h2 id="projects-title">QA 업무에서 만든 도구</h2></div>
+      <p>반복되는 인증 검증은 포털에 모았습니다. 처음 맡는 업무는 QA Helper에서 확인할 항목부터 찾을 수 있게 했습니다.</p>
     </div>
-    <div class="pipeline-grid">
-      {projects.map((project, index) => (
-        <>
-          <ProjectCard project={project} />
-          {index < connectors.length && (
-            <div class="connector" aria-label={`${connectors[index].label}: ${connectors[index].lines.join(' ')}`}>
-              <span>{connectors[index].label}</span>
-              <strong>
-                {connectors[index].lines.map((line, lineIndex) => (
-                  <>{line}{lineIndex < connectors[index].lines.length - 1 && <br />}</>
-                ))}
-              </strong>
-              <i aria-hidden="true"></i>
-            </div>
-          )}
-        </>
-      ))}
+    <div class="project-showcase">
+      <article class="project-card project-featured">
+        <div>
+          <div class="project-topline"><span class="project-number">PROJECT 01 · 대표 사례</span><span class="status">완료</span></div>
+          <h3>{portal.name}</h3>
+          <p>{portal.change}</p>
+          <p class="showcase-judgment"><strong>QA 판단</strong> {portal.judgment}</p>
+          <div class="project-footer">
+            <a class="button primary" href={portal.href}>{portal.cta}</a>
+            <a class="text-link" href={portal.sourceHref}>전환 전 도구의 측정 근거 →</a>
+          </div>
+        </div>
+        <div class="showcase-flow">
+          <p class="eyebrow">검증 흐름</p>
+          <ol><li>웹에서 실행 요청</li><li>PC에서 검증 실행</li><li>포털에서 결과 확인</li></ol>
+          <p>결합인증·단독인증 / QR 검증 / QA Monitor 연동</p>
+        </div>
+      </article>
+      <div class="project-secondary"><ProjectCard project={helper} /></div>
+      <aside class="project-archive"><span>별도 검토 사례 · 보류</span><a class="text-link" href="/projects/on-prem-qa-assistant/">On-prem QA Assistant 검토 기록 →</a></aside>
     </div>
   </div>
 </section>
